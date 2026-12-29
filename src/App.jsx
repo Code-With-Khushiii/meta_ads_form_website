@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import Nav from './components/Nav'
+import BookingBar from './components/BookingBar'
 import Hero from './components/Hero'
 import ClientMessages from './components/ClientMessages'
 import CompanyLogos from './components/CompanyLogos'
@@ -104,7 +104,7 @@ export default function App() {
 
   return (
     <>
-      <Nav onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} />
+      <BookingBar locale={locale} onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} />
       <Hero locale={locale} onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} />
       <ClientMessages />
       <Employers market={content.market} />

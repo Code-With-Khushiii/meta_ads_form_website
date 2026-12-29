@@ -1,5 +1,7 @@
 import { LOCALE_CONTENT } from '../lib/locale'
 import { trackButtonClick } from '../lib/tracking'
+import HeroArt from './HeroArt'
+import { OFFER } from '../lib/offer'
 
 const R2 = 'https://pub-4518f8276e4445ffb4ae9629e58c26af.r2.dev'
 const CLIENTS = ['anjali.jpeg', 'rijul.jpg', 'aryan.jpg', 'neha.png', 'kanchan.jpeg']
@@ -22,6 +24,7 @@ export default function Hero({ locale, onOpenCalendly, geoHoldProps = {} }) {
             <span>{hero.line1}</span>
             <span>{hero.line2} <em>{hero.highlight}</em></span>
           </h1>
+          <p className="hero-invest">For job seekers ready to invest {OFFER.plans[locale].price}+</p>
           <p className="sub">{sub}</p>
           <div className="hero-ctas">
             <button type="button" className="btn-primary" onClick={handleBook} {...geoHoldProps}>Book a free call →</button>
@@ -33,15 +36,7 @@ export default function Hero({ locale, onOpenCalendly, geoHoldProps = {} }) {
             <p><strong>1,000+ job seekers</strong> helped by our team</p>
           </div>
         </div>
-        <div className="hero-media">
-          <img
-            className="hero-photo"
-            src="/images/offer-placeholder.jpg"
-            alt="A candidate in a job interview"
-          />
-          <div className="hero-float top"><strong>1,200</strong><span>targeted applications</span></div>
-          <div className="hero-float bottom"><strong>60+</strong><span>offer letters received</span></div>
-        </div>
+        <HeroArt />
       </div>
     </section>
   )

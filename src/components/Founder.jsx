@@ -1,7 +1,5 @@
 import s from './sections.module.css'
 
-const R2 = 'https://pub-4518f8276e4445ffb4ae9629e58c26af.r2.dev'
-
 export default function Founder({ market = 'U.S.' }) {
   return (
     <section className={s.section} id="founder">
@@ -17,7 +15,7 @@ export default function Founder({ market = 'U.S.' }) {
             <a href="https://www.linkedin.com/in/adit-jain-907555218/" target="_blank" rel="noopener noreferrer">Adit Jain</a>, Partner, Flashfire
           </p>
         </div>
-        <div className={s.photo}><img src={`${R2}/Adit.jpg`} alt="Adit Jain" loading="lazy" /></div>
+        <div className={s.photo}><img src="/images/founder-adit.jpg" alt="Adit Jain" width="700" height="900" loading="lazy" /></div>
       </div>
     </section>
   )
