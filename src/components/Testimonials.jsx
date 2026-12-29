@@ -99,16 +99,6 @@ const testimonials = [
   },
 ]
 
-const footerCompanies = [
-  { name: "Wise", domain: "wise.com" },
-  { name: "Deloitte", domain: "deloitte.com" },
-  { name: "Amazon", domain: "amazon.com" },
-  { name: "Microsoft", domain: "microsoft.com" },
-  { name: "Google", domain: "google.com" },
-  { name: "Akamai", domain: "akamai.com" },
-  { name: "Skyworks", domain: "skyworksinc.com" },
-]
-
 function handleImgError(e, domain) {
   const target = e.target
   const attempts = parseInt(target.getAttribute('data-attempts') || '0')
@@ -129,9 +119,7 @@ export default function Testimonials() {
   const doubled = [...testimonials, ...testimonials]
 
   return (
-    <section className={styles.milestoneContainer} id="testimonials">
-      <h4 className={styles.sectionHeading}>Interviews Secured Through Flashfire Smart Job Search</h4>
-
+    <section className={styles.milestoneContainer}>
       <div className={styles.marqueeContainer}>
         <div className={styles.marqueeTrack}>
           {doubled.map((t, i) => (
@@ -166,23 +154,6 @@ export default function Testimonials() {
             </div>
           ))}
         </div>
-      </div>
-
-      <div className={styles.footerLogos}>
-        {footerCompanies.map((company, i) => (
-          <span key={i}>
-            <span className={styles.footerIcon}>
-              <img
-                src={`https://www.google.com/s2/favicons?domain=${company.domain}&sz=128`}
-                alt={company.name}
-                className={styles.footerLogo}
-                loading="lazy"
-                onError={(e) => handleImgError(e, company.domain)}
-              />
-            </span>
-            {company.name}
-          </span>
-        ))}
       </div>
     </section>
   )

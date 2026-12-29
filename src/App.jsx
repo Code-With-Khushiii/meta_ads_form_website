@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
-import Trust from './components/Trust'
+import ClientMessages from './components/ClientMessages'
+import CompanyLogos from './components/CompanyLogos'
+import Numbers from './components/Numbers'
+import WhoFor from './components/WhoFor'
+import CallTimeline from './components/CallTimeline'
+import SuccessStories from './components/SuccessStories'
+import WhyItWorks from './components/WhyItWorks'
+import Faq from './components/Faq'
 import HowItWorks from './components/HowItWorks'
-import Tiles from './components/Tiles'
 import Testimonials from './components/Testimonials'
 import Employers from './components/Employers'
 import Founder from './components/Founder'
@@ -100,13 +106,19 @@ export default function App() {
     <>
       <Nav onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} />
       <Hero locale={locale} onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} />
-      <Trust locale={locale} heading={content.universitiesHeading} />
-      <HowItWorks market={content.market} />
-      <Tiles />
-      <Testimonials />
+      <ClientMessages />
       <Employers market={content.market} />
-      <Founder />
-      <Footer content={content.footer} />
+      <CompanyLogos />
+      <Numbers />
+      <WhoFor visaTags={content.statusOrder.filter(v => v !== 'Just exploring')} />
+      <CallTimeline />
+      <Founder market={content.market} />
+      <HowItWorks market={content.market} />
+      <SuccessStories />
+      <Testimonials />
+      <WhyItWorks />
+      <Faq market={content.market} />
+      <Footer content={content.footer} onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} policyBase={content.policyBase} />
       <CalendlyModal isVisible={showCalendly} lead={calendlyLead} onClose={() => setShowCalendly(false)} />
       <GeoBlockModal isVisible={showGeoBlock} onClose={() => setShowGeoBlock(false)} region={content.geoBlockRegion} />
     </>

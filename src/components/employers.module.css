@@ -235,3 +235,11 @@
   .offerCarousel { margin: 0 -14px; padding: 0 14px; }
   .offerCard { flex-basis: min(245px, calc(100vw - 56px)); height: 345px; }
 }
+
+/* Stands apart from the orange message wall: an inset card on off-white. */
+.offerSection { background: #fffefd; padding: 96px 24px 64px; }
+.offerContent { max-width: 1216px; margin: 0 auto; border-radius: 22px; }
+@media (max-width: 768px) {
+  .offerSection { padding: 72px 12px 32px; }
+  .offerContent { border-radius: 16px; }
+}

@@ -99,3 +99,11 @@
   .cards { grid-template-columns: 1fr; }
   .bar { justify-content: center; text-align: center; }
 }
+
+/* Orange footer, as on the main site */
+.footer { background: #f55d1d; color: #fff; }
+.footer .card { background: transparent; border: 1px solid rgba(255,255,255,0.5); border-radius: 0.3rem; color: #fff; }
+.footer .card a, .footer .card span, .footer .icon, .footer .wa { color: #fff; }
+.footer .card a { text-decoration: underline; text-underline-offset: 4px; }
+.footer .bar { background: #f55d1d; border-top: 1px solid #fff; }
+.footer .bar a { text-decoration: underline; text-underline-offset: 4px; }

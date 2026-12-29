@@ -1,49 +1,23 @@
-import { FaWhatsapp } from 'react-icons/fa'
-import styles from './founder.module.css'
+import s from './sections.module.css'
 
-export default function Founder() {
-  const handleWhatsApp = () => {
-    const phone = "919817349846"
-    const msg = encodeURIComponent("Hi! I'm interested in Flashfire's AI-powered job search automation. Can you help me get started?")
-    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank')
-  }
+const R2 = 'https://pub-4518f8276e4445ffb4ae9629e58c26af.r2.dev'
 
+export default function Founder({ market = 'U.S.' }) {
   return (
-    <section className={styles.section}>
-      <div className={styles.wrapper}>
-        {/* LEFT: Quote card */}
-        <div className={styles.quoteCard}>
-          <div className={styles.quoteInner}>
-            <p className={styles.kicker}>HELPING 1000+ JOB SEEKERS</p>
-            <blockquote className={styles.quote}>
-              Every line of code we<br />
-              write is to help someone<br />
-              hear back finally.
-            </blockquote>
-            <div className={styles.author}>
-              <p className={styles.authorName}>Pranjal Tripathi</p>
-              <p className={styles.authorRole}>CTO</p>
-            </div>
-          </div>
-          <div className={styles.photoWrap}>
-            <img
-              src="https://pub-4518f8276e4445ffb4ae9629e58c26af.r2.dev/pranjal_cto.png"
-              alt="Pranjal Tripathi"
-              className={styles.photo}
-            />
-          </div>
+    <section className={s.section} id="founder">
+      <h2 className={s.title}>Meet the founder</h2>
+      <div className={s.founder}>
+        <div className={s.note}>
+          <h3>Why Flashfire was started</h3>
+          <p>I know how exhausting the job search can be. You keep sending out applications, waiting for replies, and start to wonder if it’s you. Especially in the {market}, where hundreds apply for the same role, even the most talented people begin to lose hope.</p>
+          <p>Flashfire was born from that same feeling. I watched my sister, smart, capable, and hardworking, apply to hundreds of roles and still get no response. It wasn’t her fault. The system had stopped seeing people for who they are.</p>
+          <p>That’s when Pranjal joined me. He had been through the same struggle, preparing hard, clearing rounds, yet still falling short. Together, we started building Flashfire with belief, empathy, and persistence. What began as a way to help one person is now helping hundreds find their “yes.”</p>
+          <blockquote>The problem was never the people. It was the process.</blockquote>
+          <p className={s.sign}>
+            <a href="https://www.linkedin.com/in/adit-jain-907555218/" target="_blank" rel="noopener noreferrer">Adit Jain</a>, Partner, Flashfire
+          </p>
         </div>
-
-        {/* RIGHT: WhatsApp CTA */}
-        <div className={styles.ctaCard}>
-          <h3 className={styles.ctaHeading}>Not sure where to start?<br />Let&rsquo;s talk.</h3>
-          <p className={styles.ctaText}>Message us on WhatsApp and we&rsquo;ll guide you step-by-step.</p>
-          <button onClick={handleWhatsApp} className={styles.ctaButton}>
-            <FaWhatsapp className={styles.waIcon} />
-            Connect on WhatsApp
-          </button>
-          <div className={styles.ctaBgIcon}><FaWhatsapp /></div>
-        </div>
+        <div className={s.photo}><img src={`${R2}/Adit.jpg`} alt="Adit Jain" loading="lazy" /></div>
       </div>
     </section>
   )

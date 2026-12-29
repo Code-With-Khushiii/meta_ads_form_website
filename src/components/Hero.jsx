@@ -1,46 +1,46 @@
-import LeadWizard from './LeadWizard'
 import { LOCALE_CONTENT } from '../lib/locale'
 import { trackButtonClick } from '../lib/tracking'
 
+const R2 = 'https://pub-4518f8276e4445ffb4ae9629e58c26af.r2.dev'
+const CLIENTS = ['anjali.jpeg', 'rijul.jpg', 'aryan.jpg', 'neha.png', 'kanchan.jpeg']
+
 export default function Hero({ locale, onOpenCalendly, geoHoldProps = {} }) {
+  const { hero, audience, sub } = LOCALE_CONTENT[locale]
+
+  function handleBook(e) {
+    trackButtonClick('Book a free call', 'hero')
+    onOpenCalendly(e)
+  }
+
   return (
     <section className="hero" id="top">
       <div className="hero-grid">
         <div className="hero-left">
-          <div className="badge">{LOCALE_CONTENT[locale].hero.badge}</div>
+          <div className="badge">{hero.badge}</div>
+          <p className="hero-for">{audience}</p>
           <h1>
-            <span style={{display:'block'}}>{LOCALE_CONTENT[locale].hero.line1}</span>
-            <span style={{display:'block', whiteSpace:'nowrap'}}>{LOCALE_CONTENT[locale].hero.line2}</span>
-            <span className="hl">{LOCALE_CONTENT[locale].hero.highlight}</span>
+            <span>{hero.line1}</span>
+            <span>{hero.line2} <em>{hero.highlight}</em></span>
           </h1>
-          <p className="sub">
-            {LOCALE_CONTENT[locale].sub}
-          </p>
+          <p className="sub">{sub}</p>
           <div className="hero-ctas">
-            <button
-              className="btn-primary"
-              onClick={(e) => { trackButtonClick('Get Started', 'hero'); onOpenCalendly(e) }}
-              {...geoHoldProps}
-            >Get Started →</button>
-            <a className="btn-ghost" href="#process">See How It Works</a>
+            <button type="button" className="btn-primary" onClick={handleBook} {...geoHoldProps}>Book a free call →</button>
           </div>
-          <div className="stat-row">
-            <div className="stat">
-              <div className="num">1,200</div>
-              <div className="cap">Applications submitted in 2 months</div>
+          <div className="hero-proof">
+            <div className="hero-faces">
+              {CLIENTS.map(file => <img key={file} src={`${R2}/${file}`} alt="" />)}
             </div>
-            <div className="stat">
-              <div className="num">15+</div>
-              <div className="cap">Average interview calls</div>
-            </div>
-            <div className="stat">
-              <div className="num">60+</div>
-              <div className="cap">Users landed jobs</div>
-            </div>
+            <p><strong>1,000+ job seekers</strong> helped by our team</p>
           </div>
-        </div>{/* hero-left */}
-        <div className="wiz-wrap" id="capture">
-          <LeadWizard locale={locale} onOpenCalendly={onOpenCalendly} />
+        </div>
+        <div className="hero-media">
+          <img
+            className="hero-photo"
+            src="/images/offer-placeholder.jpg"
+            alt="A candidate in a job interview"
+          />
+          <div className="hero-float top"><strong>1,200</strong><span>targeted applications</span></div>
+          <div className="hero-float bottom"><strong>60+</strong><span>offer letters received</span></div>
         </div>
       </div>
     </section>

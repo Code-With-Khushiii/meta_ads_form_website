@@ -303,3 +303,9 @@
   .navMobileMenu { padding: 1.25rem 1rem; }
   .navMobileLink { font-size: 0.95rem; padding: 0.8rem 0.85rem; }
 }
+
+/* Black pill CTA, as on the main site */
+.navPrimaryButton, .navPrimaryButton:hover { box-shadow: none; }
+.navPrimaryButton { background: #0b0b0b; color: #fff; border: none; border-radius: 9999px; padding: 0 1.5rem; width: auto; height: 44px; font-size: 15px; }
+.navPrimaryButton:hover { background: #262626; transform: translateY(-1px); }
+.navMobilePrimary { background: #0b0b0b; color: #fff; border: none; border-radius: 9999px; box-shadow: none; }

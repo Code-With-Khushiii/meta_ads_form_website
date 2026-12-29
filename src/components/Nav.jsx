@@ -6,6 +6,7 @@ const LINKS = [
   { name: 'Home', href: '#top' },
   { name: 'How It Works', href: '#process' },
   { name: 'Testimonials', href: '#testimonials' },
+  { name: 'FAQ', href: '#faq' },
 ]
 
 export default function Nav({ onOpenCalendly, geoHoldProps = {} }) {
@@ -61,7 +62,7 @@ export default function Nav({ onOpenCalendly, geoHoldProps = {} }) {
               onClick={(e) => { trackButtonClick('Book a Demo', 'nav_desktop'); onOpenCalendly(e) }}
               {...geoHoldProps}
             >
-              Book a Demo →
+              Book a free call →
             </button>
           </div>
 
@@ -103,7 +104,7 @@ export default function Nav({ onOpenCalendly, geoHoldProps = {} }) {
             onClick={(e) => { trackButtonClick('Book a Demo', 'nav_mobile'); onOpenCalendly(e) }}
             {...geoHoldProps}
           >
-            Book a Demo →
+            Book a free call →
           </button>
         </div>
       )}

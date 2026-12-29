@@ -19,6 +19,8 @@ const FOOTER_US = {
 
 export const LOCALE_CONTENT = {
   us: {
+    audience: 'For students and professionals looking for sponsored US jobs',
+    policyBase: 'https://www.flashfirejobs.com',
     title: 'FlashFire Jobs — Land a Sponsored US Job in 90 Days',
     description: "FlashFire's team tailors and submits up to 1,200 targeted US job applications on your behalf. Get your free career strategy call.",
     sub: 'Share your details and discover how our team can help you land more interviews by applying to 1,200 targeted US jobs on your behalf.',
@@ -37,6 +39,8 @@ export const LOCALE_CONTENT = {
     ],
   },
   'en-ca': {
+    audience: 'For job seekers in Canada and the US',
+    policyBase: 'https://www.flashfirejobs.com/en-ca',
     title: 'FlashFire Jobs — Land Interview Calls Faster With Your AI Copilot (Canada)',
     description: "FlashFire's AI Copilot tailors and submits up to 1,200 US & Canada job applications for you. Get your free career strategy call.",
     sub: 'We apply to 1200 US & Canada job applications and track everything while you focus on winning the interview.',
@@ -55,6 +59,8 @@ export const LOCALE_CONTENT = {
     ],
   },
   'en-gb': {
+    audience: 'For students and professionals looking for sponsored UK jobs',
+    policyBase: 'https://www.flashfirejobs.com/en-gb',
     title: 'FlashFire Jobs — Land a Sponsored UK Job in 90 Days',
     description: "FlashFire's team tailors and submits up to 1,200 targeted UK job applications on your behalf. Get your free career strategy call.",
     sub: 'Share your details and discover how our team can help you land more interviews by applying to 1,200 targeted UK jobs on your behalf.',
