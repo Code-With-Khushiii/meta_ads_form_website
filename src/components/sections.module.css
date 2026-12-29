@@ -46,15 +46,15 @@
 .timeline p { margin: 0; color: #545b65; font-size: 0.95rem; }
 
 /* founder */
-.founder { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: center; padding: 64px 56px; border-radius: 22px; background: #ff5a18; color: #fff; }
-.note { position: relative; }
-.note::before { content: '\201C'; position: absolute; left: -30px; top: -90px; font-size: 170px; font-weight: 900; line-height: 1; color: rgba(255,255,255,0.25); }
-.note h3 { font-size: 1.2rem !important; margin-bottom: 18px !important; }
-.note p { font-weight: 500; line-height: 1.4; }
-.note blockquote { margin: 22px 0; font-size: 1.15rem; font-weight: 700; }
-.sign { margin: 0; font-size: 1.15rem; }
-.photo { justify-self: center; width: 100%; max-width: 320px; padding: 12px; background: #fff; border-radius: 16px; box-shadow: 0 30px 50px -28px rgba(60,18,0,0.7); }
-.photo img { display: block; width: 100%; height: auto; aspect-ratio: 35 / 45; object-fit: cover; border-radius: 8px; }
+.founder { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; max-width: 1040px; margin: 0 auto; padding: 48px; background: #fff; border: 1px solid #ebdfd7; border-top: 3px solid #f05a20; border-radius: 6px; }
+.portrait { margin: 0; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 35 / 45; object-fit: cover; border-radius: 4px; }
+.portrait figcaption { margin-top: 16px; padding-top: 14px; border-top: 1px solid #ebdfd7; }
+.portrait a { display: block; font-size: 1.15rem; font-weight: 700; }
+.portrait span { color: #545b65; font-size: 0.92rem; }
+.note h3 { font-size: 1.4rem !important; margin-bottom: 20px !important; }
+.note p { margin: 0 0 16px; color: #3f454e; line-height: 1.7; }
+.note blockquote { margin: 28px 0 0; padding-left: 20px; border-left: 3px solid #f05a20; font-size: 1.2rem; font-weight: 700; line-height: 1.4; }
 
 /* how it works */
 
@@ -101,9 +101,8 @@
   .timeline li { text-align: left; padding: 0 0 0 68px; min-height: 46px; }
   .timeline li::before { position: absolute; left: 0; top: 0; }
   .timeline li:not(:last-child)::after { top: 46px; left: 22px; width: 1px; height: calc(100% - 24px); }
-  .founder { grid-template-columns: 1fr; gap: 28px; padding: 40px 24px; border-radius: 16px; }
-  .note::before { left: -6px; top: -56px; font-size: 110px; }
-  .photo { max-width: 280px; }
+  .founder { grid-template-columns: 1fr; gap: 28px; padding: 28px 20px; }
+  .portrait { justify-self: center; width: 100%; max-width: 280px; text-align: center; }
 }
 
 @media (max-width: 640px) {
