@@ -7,9 +7,9 @@ export function getLocaleFromPath(pathname) {
 
 const HERO_US = {
   badge: 'Interviews in as little as 1 week',
-  line1: 'Stop Applying All Day.',
-  line2: 'Start',
-  highlight: 'Interviewing.',
+  line1: 'The Only Call That Opens Interview Calls',
+  line2: 'in Your',
+  highlight: 'Dream Companies',
 }
 
 const FOOTER_US = {
@@ -66,9 +66,9 @@ export const LOCALE_CONTENT = {
     sub: 'Share your details and discover how our team can help you land more interviews by applying to 1,200 targeted UK jobs on your behalf.',
     hero: {
       badge: 'Interviews in as little as 1 week',
-      line1: 'Stop Applying All Day.',
-      line2: 'Start',
-      highlight: 'Interviewing.',
+      line1: 'The Only Call That Opens Interview Calls',
+      line2: 'in Your',
+      highlight: 'Dream Companies',
     },
     footer: {
       heading: 'Start Your UK Job Search with FlashFire',
