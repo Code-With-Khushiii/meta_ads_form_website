@@ -32,7 +32,7 @@ export default function Employers({ market = 'U.S.' }) {
     <section className={styles.offerSection}>
       <div className={styles.offerContent}>
         <div className={styles.offerIntro}>
-          <h2 className={styles.offerHeading}>60+ Offer letters received</h2>
+          <h2 className={styles.offerHeading}>100+ Offer letters received</h2>
           <p className={styles.offerSubHeading}>
             Trusted by job seekers across the {market.replace(/\.$/, '')}. Real applications. Real interviews. Real offer letters that turned opportunities into successful careers.
           </p>

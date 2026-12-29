@@ -9,7 +9,6 @@ const DOES = [
 
 const DOES_NOT = [
   'Guarantee a job, an offer or a timeline',
-  'Guarantee visa sponsorship',
   'Attend interviews for you',
   'Control which candidates an employer picks',
 ]

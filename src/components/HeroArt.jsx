@@ -14,7 +14,7 @@ export default function HeroArt() {
     <div
       className={styles.art}
       role="img"
-      aria-label="Illustration: our team sends your applications, you get interview invites and offer letters. 1,200 targeted applications, 60+ offer letters received."
+      aria-label="Illustration: our team sends your applications, you get interview invites and offer letters. 1,200 targeted applications, 100+ offer letters received."
     >
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.board}>
@@ -53,7 +53,7 @@ export default function HeroArt() {
 
         <div className={styles.stats}>
           <div><strong>1,200</strong><span>targeted applications</span></div>
-          <div><strong>60+</strong><span>offer letters received</span></div>
+          <div><strong>100+</strong><span>offer letters received</span></div>
         </div>
       </div>
     </div>
