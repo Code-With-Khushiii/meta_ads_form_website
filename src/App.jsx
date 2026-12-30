@@ -16,8 +16,9 @@ import Founder from './components/Founder'
 import Footer from './components/Footer'
 import CalendlyModal from './components/CalendlyModal'
 import GeoBlockModal from './components/GeoBlockModal'
+import QualifyModal from './components/QualifyModal'
 import { getLocaleFromPath, LOCALE_CONTENT } from './lib/locale'
-import { captureTrackingParams, trackPageView } from './lib/tracking'
+import { captureTrackingParams, trackPageView, trackButtonClick } from './lib/tracking'
 import { detectIndiaBlock, isIndiaClientHeuristic, isGeoBypassed, grantGeoBypass } from './lib/geoBlock'
 import { useGeoBypass } from './lib/useGeoBypass'
 
@@ -28,6 +29,8 @@ export default function App() {
   const [isIndiaBlocked, setIsIndiaBlocked] = useState(false)
   const [geoBypassed, setGeoBypassed] = useState(() => isGeoBypassed())
   const [showGeoBlock, setShowGeoBlock] = useState(false)
+  const [showQualify, setShowQualify] = useState(false)
+  const [isQualified, setIsQualified] = useState(false)
 
   // Single shared India-detection promise so a click can await the IP lookup
   // instead of racing it.
@@ -35,6 +38,26 @@ export default function App() {
   function getIndiaBlockPromise() {
     if (!indiaPromiseRef.current) indiaPromiseRef.current = detectIndiaBlock()
     return indiaPromiseRef.current
+  }
+
+  // Every path to Calendly goes through here: visitors must answer "Yes" to the
+  // qualification question first. A "Yes" is remembered until the page reloads.
+  function openBooking() {
+    if (isQualified) setShowCalendly(true)
+    else setShowQualify(true)
+  }
+
+  function handleQualifyYes() {
+    trackButtonClick('Qualify: Yes', 'qualify_popup')
+    setIsQualified(true)
+    setShowQualify(false)
+    setShowCalendly(true)
+  }
+
+  function handleQualifyNo() {
+    trackButtonClick('Qualify: No', 'qualify_popup')
+    const prefix = window.location.pathname.match(/^\/(uk|en-gb|en-ca)(?=\/|$)/)?.[0] || ''
+    window.location.assign(`${prefix}/thank-you`)
   }
 
   // Nav/Hero buttons pass a click event; only the wizard passes lead data.
@@ -45,7 +68,7 @@ export default function App() {
       setCalendlyLead(lead)
     }
     if (geoBypassed) {
-      setShowCalendly(true)
+      openBooking()
       return
     }
     // India geo-block: never open Calendly for Indian visitors unless the
@@ -66,7 +89,7 @@ export default function App() {
       setShowGeoBlock(true)
       return
     }
-    setShowCalendly(true)
+    openBooking()
   }
 
   // Holding a CTA for 5 seconds bypasses the block and opens Calendly
@@ -76,7 +99,7 @@ export default function App() {
       grantGeoBypass()
       setGeoBypassed(true)
       setShowGeoBlock(false)
-      setShowCalendly(true)
+      openBooking()
     },
   })
   const geoHoldProps = isIndiaBlocked && !geoBypassed ? getButtonProps() : {}
@@ -119,6 +142,7 @@ export default function App() {
       <WhyItWorks />
       <Faq market={content.market} />
       <Footer content={content.footer} onOpenCalendly={openCalendly} geoHoldProps={geoHoldProps} policyBase={content.policyBase} />
+      <QualifyModal isVisible={showQualify} onYes={handleQualifyYes} onNo={handleQualifyNo} onClose={() => setShowQualify(false)} />
       <CalendlyModal isVisible={showCalendly} lead={calendlyLead} onClose={() => setShowCalendly(false)} />
       <GeoBlockModal isVisible={showGeoBlock} onClose={() => setShowGeoBlock(false)} region={content.geoBlockRegion} />
     </>
