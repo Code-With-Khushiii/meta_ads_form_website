@@ -31,7 +31,7 @@ export default function BookingBar({ locale = 'us', onOpenCalendly, geoHoldProps
         <div className={s.info}>
           <p className={s.note}>
             <span aria-hidden="true">⏱</span>
-            {live ? 'Year-end offer: plans at a reduced price' : 'Interviews in as little as 1 week'}
+            {live ? 'Year-end offer: reduced prices end 31 December' : 'Interviews in as little as 1 week'}
           </p>
           <p className={s.offer}>
             {live ? (
